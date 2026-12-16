@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #5968e8;
+  outline-offset: 3px;
+}
+
+.document-icon {
+  display: inline-block;
+  width: 15px;
+  height: 19px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) center 5px / 7px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center 9px / 7px 1.5px no-repeat;
+}
+
+.login-panel {
+  background-color: #131e35;
+  background-image: radial-gradient(ellipse at 55% 58%, #2b3970 0%, #131e35 66%);
+}
+
+.invoice-grid {
+  background-image: linear-gradient(#a5b4fc1a 1px, transparent 1px),
+    linear-gradient(90deg, #a5b4fc1a 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse, black 34%, transparent 70%);
+}
+
+@layer components {
+  .field {
+    @apply mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-500;
+  }
+}
