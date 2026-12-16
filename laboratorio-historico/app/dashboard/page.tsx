@@ -17,8 +17,6 @@ const estilosEstado = {
 };
 
 export default async function DashboardPage() {
-  const session = await readSession((await cookies()).get(sessionCookie)?.value);
-  if (!session || !canAccessDashboard(session)) redirect("/login");
 
   const pagos = comprobantes.filter(({ estado }) => estado === "Pagado");
   const pendientes = comprobantes.filter(({ estado }) => estado === "Pendiente");
