@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { LogoutButton, PortalBrand, SessionStatus } from "@/components/portal";
 import { comprobantes } from "@/lib/comprobantes";
-import { canAccessDashboard, readSession, sessionCookie } from "@/lib/session";
+import { readSession, sessionCookie } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Panel administrativo" };
 
@@ -17,6 +16,7 @@ const estilosEstado = {
 };
 
 export default async function DashboardPage() {
+  const session = await readSession((await cookies()).get(sessionCookie)?.value);
 
   const pagos = comprobantes.filter(({ estado }) => estado === "Pagado");
   const pendientes = comprobantes.filter(({ estado }) => estado === "Pendiente");
@@ -45,11 +45,11 @@ export default async function DashboardPage() {
             <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-brand">AD</span>
             <div>
               <p className="text-sm font-semibold">Administrador</p>
-              <p className="text-xs text-slate-600">{session.email}</p>
+              <p className="text-xs text-slate-600">{session?.email ?? "Sin sesión"}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <SessionStatus active />
+            <SessionStatus active={Boolean(session)} />
             <LogoutButton />
           </div>
         </header>
